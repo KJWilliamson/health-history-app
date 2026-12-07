@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Health History App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #fff7f8;
+        --surface: #ffffff;
+        --surface-2: #ffedef;
+        --surface-3: #ffdfe4;
+        --ink: #42060f;
+        --muted: #96616c;
+        --red: #c8102e;
+        --red-deep: #9c0c24;
+        --red-bright: #e8365a;
+        --red-soft: #ffd9de;
+        --line: #f2c3cb;
+        --shadow: 0 10px 30px rgba(200, 16, 46, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #20050a;
+          --surface: #2e0a11;
+          --surface-2: #3d0e17;
+          --surface-3: #521521;
+          --ink: #ffeaed;
+          --muted: #d99aa5;
+          --red: #ff5b74;
+          --red-deep: #ff8fa0;
+          --red-bright: #ff7d92;
+          --red-soft: #5c1a26;
+          --line: #5f212e;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Nunito", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(160deg, var(--red) 0%, var(--red-deep) 100%);
+        color: #fff;
+        border-radius: 0 0 28px 28px;
+        padding: 34px 22px 30px;
+        margin: 0 -16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: linear-gradient(160deg, #7d0a20 0%, #570614 100%); }
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: clamp(1.7rem, 6vw, 2.5rem);
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        line-height: 1.12;
+        max-width: 16ch;
+      }
+      .hero p { margin: 0; max-width: 52ch; font-size: 1.02rem; color: #ffe3e8; font-weight: 600; }
+      .hero .hearts-bg { position: absolute; inset: 0; pointer-events: none; opacity: 0.16; }
+      .hero .hearts-bg svg { position: absolute; fill: #fff; }
+      .hero-inner { position: relative; }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: rgba(255,255,255,0.18);
+        border: 1.5px solid rgba(255,255,255,0.45);
+        color: #fff; font-weight: 800; font-size: 0.82rem;
+        padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+      }
+      .hero-badge svg { width: 14px; height: 14px; fill: #fff; }
+
+      /* ---------- Disclaimer ---------- */
+      .disclaimer {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--surface);
+        border: 2px solid var(--red);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        margin: 20px 0 6px;
+        box-shadow: var(--shadow);
+      }
+      .disclaimer svg { width: 26px; height: 26px; fill: var(--red); flex: none; margin-top: 2px; }
+      .disclaimer strong { display: block; font-size: 1.02rem; font-weight: 900; color: var(--red-deep); }
+      @media (prefers-color-scheme: dark) { .disclaimer strong { color: var(--red-bright); } }
+      .disclaimer span { font-size: 0.92rem; color: var(--ink); font-weight: 600; }
+
+      /* ---------- Nav chips ---------- */
+      nav.chips {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; gap: 8px; flex-wrap: wrap;
+        padding: 12px 0 10px;
+        background: var(--bg);
+      }
+      nav.chips a {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 36px; padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        color: var(--red-deep);
+        font-weight: 800; font-size: 0.85rem;
+        text-decoration: none;
+      }
+      @media (prefers-color-scheme: dark) { nav.chips a { color: var(--red-bright); } }
+      nav.chips a svg { width: 13px; height: 13px; fill: var(--red); }
+      nav.chips a:active { background: var(--surface-2); }
+
+      /* ---------- Sections ---------- */
+      section.card {
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px 18px 18px;
+        margin-top: 22px;
+        scroll-margin-top: 76px;
+      }
+      .sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+      .sec-head .heart-ic {
+        width: 38px; height: 38px; flex: none;
+        display: grid; place-items: center;
+        background: var(--surface-2);
+        border-radius: 12px;
+      }
+      .sec-head .heart-ic svg { width: 21px; height: 21px; fill: var(--red); }
+      .sec-head h2 { margin: 0; font-size: 1.28rem; font-weight: 900; letter-spacing: -0.01em; }
+      .sec-sub { margin: 2px 0 14px 48px; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+      @media (max-width: 520px) { .sec-sub { margin-left: 0; } }
+
+      /* ---------- Forms ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .grid .full { grid-column: 1 / -1; }
+      @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+      label.field { display: block; }
+      label.field > span {
+        display: block; font-size: 0.78rem; font-weight: 800;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 4px;
+      }
+      input[type="text"], input[type="date"], input[type="tel"], select, textarea {
+        width: 100%;
+        font: inherit; font-size: 0.98rem; font-weight: 600;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 12px;
+        min-height: 44px;
+      }
+      textarea { min-height: 74px; resize: vertical; }
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--red);
+        outline-offset: 1px;
+        border-color: var(--red);
+      }
+      .add-form {
+        background: var(--surface-2);
+        border: 1.5px dashed var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        margin-top: 14px;
+      }
+      .add-form h3 { margin: 0 0 10px; font-size: 0.95rem; font-weight: 900; color: var(--red-deep); }
+      @media (prefers-color-scheme: dark) { .add-form h3 { color: var(--red-bright); } }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font: inherit; font-weight: 900; font-size: 0.95rem;
+        border-radius: 999px; border: none; cursor: pointer;
+        padding: 10px 20px; min-height: 44px;
+        background: var(--red); color: #fff;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn svg { width: 16px; height: 16px; fill: #fff; }
+      .btn:hover { background: var(--red-deep); }
+      .btn:active { transform: scale(0.97); }
+      .btn.ghost {
+        background: var(--surface); color: var(--red-deep);
+        border: 2px solid var(--red);
+      }
+      @media (prefers-color-scheme: dark) { .btn.ghost { color: var(--red-bright); } }
+      .btn.ghost svg { fill: var(--red); }
+      .btn.small { padding: 7px 14px; min-height: 38px; font-size: 0.86rem; }
+      .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .icon-btn {
+        display: inline-grid; place-items: center;
+        width: 38px; height: 38px; flex: none;
+        border-radius: 50%; border: 1.5px solid var(--line);
+        background: var(--surface); cursor: pointer; color: var(--red);
+        font-size: 1.05rem; font-weight: 900; line-height: 1;
+      }
+      .icon-btn:hover { background: var(--surface-2); }
+
+      /* ---------- Entries ---------- */
+      .entries { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .entry {
+        display: flex; gap: 10px; align-items: flex-start;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: var(--surface);
+      }
+      .entry .dot { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+      .entry .dot svg { width: 20px; height: 20px; fill: var(--red-soft); stroke: var(--red); stroke-width: 1.4; }
+      .entry-body { flex: 1; min-width: 0; }
+      .entry-title { font-weight: 900; font-size: 1rem; }
+      .entry-meta { color: var(--muted); font-size: 0.88rem; font-weight: 700; }
+      .entry-note { font-size: 0.92rem; margin-top: 3px; white-space: pre-wrap; overflow-wrap: break-word; }
+      .empty-note { color: var(--muted); font-weight: 700; font-size: 0.92rem; margin: 12px 0 0; display: flex; align-items: center; gap: 8px; }
+      .empty-note svg { width: 15px; height: 15px; fill: var(--red-soft); stroke: var(--red); stroke-width: 1.6; flex: none; }
+
+      /* ---------- Pills ---------- */
+      .pill {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 0.76rem; font-weight: 900;
+        padding: 3px 10px; border-radius: 999px;
+        background: var(--surface-2); color: var(--red-deep);
+        border: 1.5px solid var(--line);
+        white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .pill { color: var(--red-bright); } }
+      .pill svg { width: 11px; height: 11px; fill: currentColor; }
+      .pill.due { background: var(--red); border-color: var(--red); color: #fff; }
+      .pill.soon { background: var(--surface-3); border-color: var(--red); color: var(--red-deep); }
+      @media (prefers-color-scheme: dark) { .pill.soon { color: var(--ink); } }
+      .pill.sev-high { background: var(--red); border-color: var(--red); color: #fff; }
+
+      /* ---------- Alerts ---------- */
+      #alerts-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+      .alert-card {
+        display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+        background: var(--surface-2);
+        border: 2px solid var(--red);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .alert-card > div { flex: 1 1 150px; min-width: 0; }
+      .alert-card .big-heart { width: 44px; height: 44px; flex: none; position: relative; }
+      .alert-card .big-heart svg { width: 44px; height: 44px; fill: var(--red); }
+      @media (prefers-reduced-motion: no-preference) {
+        .alert-card .big-heart svg { animation: heartbeat 1.6s ease-in-out infinite; transform-origin: center; }
+        @keyframes heartbeat {
+          0%, 100% { transform: scale(1); }
+          12% { transform: scale(1.14); }
+          24% { transform: scale(1); }
+          36% { transform: scale(1.1); }
+          52% { transform: scale(1); }
+        }
+      }
+      .alert-card .a-title { font-weight: 900; font-size: 1.05rem; }
+      .alert-card .a-sub { font-weight: 700; color: var(--red-deep); font-size: 0.92rem; }
+      @media (prefers-color-scheme: dark) { .alert-card .a-sub { color: var(--red-bright); } }
+      .alert-card .btn { margin-left: auto; flex: none; }
+      .all-clear {
+        display: flex; gap: 12px; align-items: center;
+        border: 1.5px dashed var(--line);
+        border-radius: 16px; padding: 14px 16px;
+        font-weight: 800; color: var(--muted);
+      }
+      .all-clear svg { width: 26px; height: 26px; fill: var(--red-soft); stroke: var(--red); stroke-width: 1.2; flex: none; }
+
+      /* ---------- Summary ---------- */
+      .summary-doc {
+        border: 2px solid var(--red);
+        border-radius: 16px;
+        padding: 20px;
+        background: var(--surface);
+      }
+      .summary-doc h3 {
+        margin: 22px 0 6px; font-size: 1.05rem; font-weight: 900;
+        color: var(--red-deep); display: flex; align-items: center; gap: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .summary-doc h3 { color: var(--red-bright); } }
+      .summary-doc h3:first-child { margin-top: 0; }
+      .summary-doc h3 svg { width: 15px; height: 15px; fill: var(--red); }
+      .summary-doc ul { margin: 0; padding-left: 20px; }
+      .summary-doc li { margin: 3px 0; font-weight: 600; }
+      .summary-doc p { margin: 4px 0; font-weight: 600; }
+      .summary-doc .none { color: var(--muted); font-style: italic; }
+      .emergency-strip {
+        background: var(--red); color: #fff;
+        border-radius: 12px; padding: 14px 16px; margin-bottom: 6px;
+      }
+      .emergency-strip h3 { color: #fff !important; margin: 0 0 6px; }
+      .emergency-strip h3 svg { fill: #fff; }
+      .emergency-strip p, .emergency-strip li { color: #ffe9ec; }
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--red-deep); color: #fff; font-weight: 800;
+        padding: 11px 20px; border-radius: 999px;
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 50; display: flex; gap: 8px; align-items: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast svg { width: 15px; height: 15px; fill: #fff; flex: none; }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* ---------- Saved on this phone ---------- */
+      .saved-status {
+        display: flex; gap: 8px; align-items: center;
+        font-weight: 800; color: var(--red-deep);
+        background: var(--surface-2);
+        border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 10px 14px; margin: 12px 0 0;
+      }
+      @media (prefers-color-scheme: dark) { .saved-status { color: var(--red-bright); } }
+      .saved-status svg { width: 16px; height: 16px; fill: var(--red); flex: none; }
+      .saved-note { margin: 10px 0 0; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+      .visually-hidden-file { display: none; }
+      .btn.ghost.armed { background: var(--red); border-color: var(--red); color: #fff; }
+      label.btn { cursor: pointer; }
+
+      footer {
+        margin-top: 30px; text-align: center;
+        color: var(--muted); font-size: 0.86rem; font-weight: 600;
+      }
+      footer svg { width: 13px; height: 13px; fill: var(--red); vertical-align: -2px; }
+      footer .foot-disclaimer { max-width: 56ch; margin: 8px auto 0; }
+
+      @media print {
+        nav.chips, .add-form, .btn, .icon-btn, .toast, .hero .hero-badge, #saved { display: none !important; }
+        body { background: #fff; }
+        section.card { box-shadow: none; break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="hearts-bg" aria-hidden="true">
+          <svg style="top:12px;right:18px;width:34px;height:34px" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg style="top:64px;right:64px;width:18px;height:18px" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg style="bottom:16px;right:26px;width:22px;height:22px" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg style="top:26px;right:110px;width:13px;height:13px" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="hero-inner">
+          <span class="hero-badge"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> My personal health record</span>
+          <h1>Your whole health story, in one place</h1>
+          <p>Conditions, surgeries, family history, allergies, medications and shots — everything the doctor's office asks for, kept together and ready to show at any visit. Everything you add is saved on this phone, so it's still here when you come back.</p>
+        </div>
+      </header>
+
+      <div class="disclaimer" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div>
+          <strong>For drug interactions, contact your physician.</strong>
+          <span>This is a personal record keeper for your own notes and history. It does not check medications against each other and it is not medical advice — questions about interactions belong with your doctor or pharmacist.</span>
+        </div>
+      </div>
+
+      <nav class="chips" aria-label="Sections">
+        <a href="#alerts"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Due alerts</a>
+        <a href="#saved"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Saved on this phone</a>
+        <a href="#about">About me</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#surgeries">Surgeries</a>
+        <a href="#family">Family history</a>
+        <a href="#allergies">Allergies</a>
+        <a href="#meds">Meds &amp; shots</a>
+        <a href="#team">Care team</a>
+        <a href="#notes">My notes</a>
+        <a href="#summary">Visit summary</a>
+      </nav>
+
+      <!-- SAVED ON THIS PHONE -->
+      <section class="card" id="saved">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Saved on this phone</h2>
+        </div>
+        <p class="sec-sub">Everything you add — conditions, surgeries, family history, allergies, medications and shots, care team, and notes — is saved right here on this phone. No account, no sign-in, no cloud: nothing is stored anywhere else, and nobody else can see it. It will all still be here when you come back.</p>
+        <p class="saved-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span id="saved-status-text">Nothing saved yet — add your first entry below and it will be saved here.</span></p>
+        <p class="saved-note">One heads-up: clearing this browser's saved data or deleting the app removes the saved copy too — so download a backup now and then, and keep that file on your phone as an extra copy.</p>
+        <div class="btn-row">
+          <button class="btn" type="button" id="btn-backup"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Download a backup</button>
+          <button class="btn ghost" type="button" id="btn-restore">Restore from backup</button>
+          <input class="visually-hidden-file" type="file" id="restore-file" accept=".json,application/json" tabindex="-1" aria-hidden="true" />
+          <button class="btn ghost" type="button" id="btn-erase">Erase everything on this phone</button>
+        </div>
+      </section>
+
+      <!-- ALERTS -->
+      <section class="card" id="alerts">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Due alerts</h2>
+        </div>
+        <p class="sec-sub">A little heart nudge when a medication or shot is due. Add your meds and shots below and they'll show up here.</p>
+        <div id="alerts-list"></div>
+      </section>
+
+      <!-- ABOUT ME -->
+      <section class="card" id="about">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>About me</h2>
+        </div>
+        <p class="sec-sub">The basics every intake form starts with.</p>
+        <div class="grid">
+          <label class="field"><span>Full name</span><input type="text" id="p-name" autocomplete="name" /></label>
+          <label class="field"><span>Date of birth</span><input type="date" id="p-dob" /></label>
+          <label class="field"><span>Blood type</span>
+            <select id="p-blood">
+              <option value="">—</option>
+              <option>O+</option><option>O−</option>
+              <option>A+</option><option>A−</option>
+              <option>B+</option><option>B−</option>
+              <option>AB+</option><option>AB−</option>
+              <option>Don't know</option>
+            </select>
+          </label>
+          <label class="field"><span>Primary pharmacy</span><input type="text" id="p-pharmacy" /></label>
+          <label class="field"><span>Emergency contact — name</span><input type="text" id="p-ec-name" /></label>
+          <label class="field"><span>Emergency contact — phone</span><input type="tel" id="p-ec-phone" autocomplete="tel" /></label>
+        </div>
+      </section>
+
+      <!-- CONDITIONS -->
+      <section class="card" id="conditions">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Conditions</h2>
+        </div>
+        <p class="sec-sub">Anything you've been diagnosed with, past or present.</p>
+        <div class="entries" id="conditions-list"></div>
+        <div class="add-form">
+          <h3>Add a condition</h3>
+          <div class="grid">
+            <label class="field"><span>Condition</span><input type="text" id="c-name" /></label>
+            <label class="field"><span>Diagnosed (year or date)</span><input type="text" id="c-when" /></label>
+            <label class="field full"><span>Your notes</span><textarea id="c-note"></textarea></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="conditions">Add condition</button></div>
+        </div>
+      </section>
+
+      <!-- SURGERIES -->
+      <section class="card" id="surgeries">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Surgeries &amp; procedures</h2>
+        </div>
+        <p class="sec-sub">Operations and procedures, with when and where they happened.</p>
+        <div class="entries" id="surgeries-list"></div>
+        <div class="add-form">
+          <h3>Add a surgery or procedure</h3>
+          <div class="grid">
+            <label class="field"><span>Surgery / procedure</span><input type="text" id="s-name" /></label>
+            <label class="field"><span>Date</span><input type="date" id="s-date" /></label>
+            <label class="field"><span>Hospital / clinic</span><input type="text" id="s-where" /></label>
+            <label class="field"><span>Surgeon / doctor</span><input type="text" id="s-doc" /></label>
+            <label class="field full"><span>Your notes</span><textarea id="s-note"></textarea></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="surgeries">Add surgery</button></div>
+        </div>
+      </section>
+
+      <!-- FAMILY HISTORY -->
+      <section class="card" id="family">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Family &amp; genetic history</h2>
+        </div>
+        <p class="sec-sub">Conditions that run in the family — the part of the form that's hardest to remember on the spot.</p>
+        <div class="entries" id="family-list"></div>
+        <div class="add-form">
+          <h3>Add a family history entry</h3>
+          <div class="grid">
+            <label class="field"><span>Relative</span>
+              <select id="f-relation">
+                <option>Mother</option><option>Father</option>
+                <option>Sister</option><option>Brother</option>
+                <option>Maternal grandmother</option><option>Maternal grandfather</option>
+                <option>Paternal grandmother</option><option>Paternal grandfather</option>
+                <option>Aunt</option><option>Uncle</option><option>Other</option>
+              </select>
+            </label>
+            <label class="field"><span>Condition</span><input type="text" id="f-condition" /></label>
+            <label class="field"><span>Age at diagnosis (if known)</span><input type="text" id="f-age" /></label>
+            <label class="field"><span>Living?</span>
+              <select id="f-living">
+                <option value="">—</option><option>Living</option><option>Deceased</option>
+              </select>
+            </label>
+            <label class="field full"><span>Your notes</span><textarea id="f-note"></textarea></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="family">Add family entry</button></div>
+        </div>
+      </section>
+
+      <!-- ALLERGIES -->
+      <section class="card" id="allergies">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Allergies</h2>
+        </div>
+        <p class="sec-sub">Medications, foods, and anything else you react to — these also appear at the top of your visit summary.</p>
+        <div class="entries" id="allergies-list"></div>
+        <div class="add-form">
+          <h3>Add an allergy</h3>
+          <div class="grid">
+            <label class="field"><span>Allergic to</span><input type="text" id="a-name" /></label>
+            <label class="field"><span>Reaction</span><input type="text" id="a-reaction" /></label>
+            <label class="field"><span>Severity</span>
+              <select id="a-severity">
+                <option>Mild</option><option>Moderate</option><option>Severe</option>
+              </select>
+            </label>
+            <label class="field"><span>Your notes</span><input type="text" id="a-note" /></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="allergies">Add allergy</button></div>
+        </div>
+      </section>
+
+      <!-- MEDS & SHOTS -->
+      <section class="card" id="meds">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Medications &amp; shots</h2>
+        </div>
+        <p class="sec-sub">Everything you take, with its schedule. When one is due, a heart alert appears at the top of this page — tap “Mark as taken” when you've had it.</p>
+        <div class="entries" id="meds-list"></div>
+        <div class="add-form">
+          <h3>Add a medication or shot</h3>
+          <div class="grid">
+            <label class="field"><span>Name</span><input type="text" id="m-name" /></label>
+            <label class="field"><span>Type</span>
+              <select id="m-type">
+                <option>Pill / tablet</option>
+                <option>Shot / injection</option>
+                <option>Cream / ointment</option>
+                <option>Liquid</option>
+                <option>Inhaler</option>
+                <option>Patch</option>
+                <option>Drops</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="field"><span>Dose / strength</span><input type="text" id="m-dose" /></label>
+            <label class="field"><span>How often</span>
+              <select id="m-freq">
+                <option value="1">Once a day</option>
+                <option value="0.5">Twice a day</option>
+                <option value="2">Every other day</option>
+                <option value="7">Once a week</option>
+                <option value="14">Every 2 weeks</option>
+                <option value="30">Once a month</option>
+                <option value="0">As needed</option>
+              </select>
+            </label>
+            <label class="field"><span>Time of day</span><input type="text" id="m-time" /></label>
+            <label class="field"><span>Prescribed by</span><input type="text" id="m-doc" /></label>
+            <label class="field"><span>Last taken / given</span><input type="date" id="m-last" /></label>
+            <label class="field"><span>Started on</span><input type="date" id="m-start" /></label>
+            <label class="field full"><span>Your notes</span><textarea id="m-note"></textarea></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="meds">Add medication</button></div>
+        </div>
+      </section>
+
+      <!-- CARE TEAM -->
+      <section class="card" id="team">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Care team</h2>
+        </div>
+        <p class="sec-sub">Your doctors and clinics, all in one list.</p>
+        <div class="entries" id="team-list"></div>
+        <div class="add-form">
+          <h3>Add a doctor or clinic</h3>
+          <div class="grid">
+            <label class="field"><span>Name</span><input type="text" id="t-name" /></label>
+            <label class="field"><span>Role / specialty</span><input type="text" id="t-role" /></label>
+            <label class="field"><span>Phone</span><input type="tel" id="t-phone" /></label>
+            <label class="field"><span>Clinic / location</span><input type="text" id="t-where" /></label>
+            <label class="field full"><span>Your notes</span><textarea id="t-note"></textarea></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="team">Add to care team</button></div>
+        </div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="card" id="notes">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>My notes</h2>
+        </div>
+        <p class="sec-sub">Blank pages, yours to fill however you like.</p>
+        <div class="entries" id="notes-list"></div>
+        <div class="add-form">
+          <h3>Add a note</h3>
+          <div class="grid">
+            <label class="field full"><span>Title</span><input type="text" id="n-title" /></label>
+            <label class="field full"><span>Note</span><textarea id="n-body" style="min-height:110px"></textarea></label>
+          </div>
+          <div class="btn-row"><button class="btn" type="button" data-add="notes">Add note</button></div>
+        </div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="card" id="summary">
+        <div class="sec-head">
+          <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          <h2>Visit summary</h2>
+        </div>
+        <p class="sec-sub">Everything above, gathered onto one page to show at an appointment. It's all saved on this phone, so it will be here when you come back — and you can still download a copy to take with you.</p>
+        <div class="summary-doc" id="summary-doc"></div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="btn-download"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Download my summary</button>
+          <button class="btn ghost" type="button" id="btn-copy">Copy as text</button>
+          <button class="btn ghost" type="button" id="btn-refresh">Refresh summary</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>Made with <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for keeping your story straight.</p>
+        <p class="foot-disclaimer">This page is a personal record keeper, not a medical device and not medical advice. For drug interactions, contact your physician. In an emergency, call your local emergency number.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        "use strict";
+        var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        var HEART_OUTLINE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+        var state = {
+          conditions: [],
+          surgeries: [],
+          family: [],
+          allergies: [],
+          meds: [],
+          team: [],
+          notes: []
+        };
+        var uid = 1;
+
+        /* ---------- Saved on this phone (this device only — no account, no cloud) ---------- */
+        var STORAGE_KEY = "health-history-app.record.v1";
+        var LIST_KEYS = ["conditions", "surgeries", "family", "allergies", "meds", "team", "notes"];
+        var PROFILE_IDS = { name: "p-name", dob: "p-dob", blood: "p-blood", pharmacy: "p-pharmacy", ecName: "p-ec-name", ecPhone: "p-ec-phone" };
+
+        function hasContent() {
+          var p = profile();
+          if (p.name || p.dob || p.blood || p.pharmacy || p.ecName || p.ecPhone) return true;
+          return LIST_KEYS.some(function (k) { return state[k].length > 0; });
+        }
+        function setSavedStatus(msg) {
+          var el = document.getElementById("saved-status-text");
+          if (el) el.textContent = msg;
+        }
+        function saveRecord() {
+          try {
+            var data = { v: 1, uid: uid, savedAt: new Date().toISOString(), profile: profile(), lists: state };
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            setSavedStatus("Saved on this phone · " + new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }));
+            return true;
+          } catch (err) {
+            setSavedStatus("This browser isn't allowing saving on this device — download a backup below to keep your record.");
+            return false;
+          }
+        }
+        function applyData(data) {
+          if (!data || typeof data !== "object") return false;
+          var lists = data.lists || {};
+          LIST_KEYS.forEach(function (k) {
+            state[k] = Array.isArray(lists[k]) ? lists[k].filter(function (i) { return i && typeof i === "object"; }) : [];
+          });
+          var maxId = 0;
+          LIST_KEYS.forEach(function (k) {
+            state[k].forEach(function (i) { if (typeof i.id === "number" && i.id > maxId) maxId = i.id; });
+          });
+          uid = Math.max(typeof data.uid === "number" ? data.uid : 1, maxId + 1);
+          var p = data.profile || {};
+          Object.keys(PROFILE_IDS).forEach(function (key) {
+            var el = document.getElementById(PROFILE_IDS[key]);
+            if (el && typeof p[key] === "string") el.value = p[key];
+          });
+          return true;
+        }
+        function loadRecord() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return false;
+            return applyData(JSON.parse(raw));
+          } catch (err) { return false; }
+        }
+
+        function $(id) { return document.getElementById(id); }
+        function val(id) { var el = $(id); return el ? el.value.trim() : ""; }
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        function clearIds(ids) { ids.forEach(function (id) { var el = $(id); if (el) el.value = ""; }); }
+
+        var toastTimer = null;
+        function toast(msg) {
+          var t = $("toast");
+          t.innerHTML = HEART + "<span>" + esc(msg) + "</span>";
+          t.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+        }
+
+        /* ---------- Dates ---------- */
+        function todayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+        function parseDate(s) {
+          if (!s) return null;
+          var parts = s.split("-");
+          if (parts.length !== 3) return null;
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return isNaN(d.getTime()) ? null : d;
+        }
+        function fmtDate(d) {
+          if (!d) return "";
+          return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+        }
+        function isoToday() {
+          var d = new Date();
+          var m = String(d.getMonth() + 1).padStart(2, "0");
+          var day = String(d.getDate()).padStart(2, "0");
+          return d.getFullYear() + "-" + m + "-" + day;
+        }
+        function freqLabel(days) {
+          if (days === 1) return "Once a day";
+          if (days === 0.5) return "Twice a day";
+          if (days === 2) return "Every other day";
+          if (days === 7) return "Once a week";
+          if (days === 14) return "Every 2 weeks";
+          if (days === 30) return "Once a month";
+          return "As needed";
+        }
+        /* Returns {status: 'overdue'|'today'|'tomorrow'|'upcoming'|'none'|'needed', due: Date|null, daysUntil: n} */
+        function medStatus(med) {
+          var interval = parseFloat(med.freq);
+          if (!interval || interval === 0) return { status: "needed", due: null, daysUntil: null };
+          var base = parseDate(med.last) || parseDate(med.start);
+          if (!base) return { status: "none", due: null, daysUntil: null };
+          var due = new Date(base.getTime());
+          if (interval === 0.5) {
+            due.setDate(due.getDate() + 1); /* twice a day: next calendar day counts as due again */
+          } else {
+            due.setDate(due.getDate() + Math.round(interval));
+          }
+          var diff = Math.round((due - todayStart()) / 86400000);
+          if (diff < 0) return { status: "overdue", due: due, daysUntil: diff };
+          if (diff === 0) return { status: "today", due: due, daysUntil: 0 };
+          if (diff === 1) return { status: "tomorrow", due: due, daysUntil: 1 };
+          return { status: "upcoming", due: due, daysUntil: diff };
+        }
+        function statusPill(med) {
+          var st = medStatus(med);
+          if (st.status === "overdue") return '<span class="pill due">' + HEART + "Overdue — was due " + esc(fmtDate(st.due)) + "</span>";
+          if (st.status === "today") return '<span class="pill due">' + HEART + "Due today</span>";
+          if (st.status === "tomorrow") return '<span class="pill soon">' + HEART + "Due tomorrow</span>";
+          if (st.status === "upcoming") return '<span class="pill">' + HEART + "Next due " + esc(fmtDate(st.due)) + "</span>";
+          if (st.status === "needed") return '<span class="pill">As needed</span>';
+          return '<span class="pill">Add a last-taken date for alerts</span>';
+        }
+
+        /* ---------- Entry rendering ---------- */
+        function entryHTML(listName, item, title, metaParts, note) {
+          var meta = metaParts.filter(Boolean).map(esc).join(" · ");
+          var h = '<div class="entry" data-list="' + listName + '" data-id="' + item.id + '">';
+          h += '<span class="dot">' + HEART_OUTLINE + "</span>";
+          h += '<div class="entry-body">';
+          h += '<div class="entry-title">' + esc(title) + "</div>";
+          if (meta) h += '<div class="entry-meta">' + meta + "</div>";
+          if (note) h += '<div class="entry-note">' + esc(note) + "</div>";
+          if (item.extraHTML) h += item.extraHTML;
+          h += "</div>";
+          h += '<button class="icon-btn" type="button" data-remove="' + listName + '" data-id="' + item.id + '" aria-label="Remove ' + esc(title) + '">×</button>';
+          h += "</div>";
+          return h;
+        }
+        function emptyHTML(text) {
+          return '<p class="empty-note">' + HEART_OUTLINE + "<span>" + esc(text) + "</span></p>";
+        }
+
+        function renderConditions() {
+          var box = $("conditions-list");
+          if (!state.conditions.length) { box.innerHTML = emptyHTML("Nothing here yet — add your first condition below."); return; }
+          box.innerHTML = state.conditions.map(function (c) {
+            return entryHTML("conditions", c, c.name, [c.when ? "Diagnosed: " + c.when : ""], c.note);
+          }).join("");
+        }
+        function renderSurgeries() {
+          var box = $("surgeries-list");
+          if (!state.surgeries.length) { box.innerHTML = emptyHTML("Nothing here yet — add a surgery or procedure below."); return; }
+          box.innerHTML = state.surgeries.map(function (s) {
+            var d = parseDate(s.date);
+            return entryHTML("surgeries", s, s.name, [d ? fmtDate(d) : "", s.where, s.doc], s.note);
+          }).join("");
+        }
+        function renderFamily() {
+          var box = $("family-list");
+          if (!state.family.length) { box.innerHTML = emptyHTML("Nothing here yet — add a family history entry below."); return; }
+          box.innerHTML = state.family.map(function (f) {
+            return entryHTML("family", f, f.relation + " — " + f.condition,
+              [f.age ? "Diagnosed at " + f.age : "", f.living], f.note);
+          }).join("");
+        }
+        function renderAllergies() {
+          var box = $("allergies-list");
+          if (!state.allergies.length) { box.innerHTML = emptyHTML("Nothing here yet — add an allergy below."); return; }
+          box.innerHTML = state.allergies.map(function (a) {
+            var sevCls = a.severity === "Severe" ? " sev-high" : "";
+            var item = Object.assign({}, a, {
+              extraHTML: '<div style="margin-top:6px"><span class="pill' + sevCls + '">' + HEART + esc(a.severity) + "</span></div>"
+            });
+            return entryHTML("allergies", item, a.name, [a.reaction ? "Reaction: " + a.reaction : ""], a.note);
+          }).join("");
+        }
+        function renderMeds() {
+          var box = $("meds-list");
+          if (!state.meds.length) { box.innerHTML = emptyHTML("Nothing here yet — add a medication or shot below."); return; }
+          box.innerHTML = state.meds.map(function (m) {
+            var meta = [m.type, m.dose, freqLabel(parseFloat(m.freq)), m.time, m.doc ? "Prescribed by " + m.doc : ""];
+            var last = parseDate(m.last);
+            if (last) meta.push("Last taken " + fmtDate(last));
+            var item = Object.assign({}, m, {
+              extraHTML: '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+                statusPill(m) +
+                '<button class="btn small" type="button" data-taken="' + m.id + '">Mark as taken</button></div>'
+            });
+            return entryHTML("meds", item, m.name, meta, m.note);
+          }).join("");
+        }
+        function renderTeam() {
+          var box = $("team-list");
+          if (!state.team.length) { box.innerHTML = emptyHTML("Nothing here yet — add a doctor or clinic below."); return; }
+          box.innerHTML = state.team.map(function (t) {
+            return entryHTML("team", t, t.name, [t.role, t.where, t.phone], t.note);
+          }).join("");
+        }
+        function renderNotes() {
+          var box = $("notes-list");
+          if (!state.notes.length) { box.innerHTML = emptyHTML("No notes yet — your blank pages are waiting below."); return; }
+          box.innerHTML = state.notes.map(function (n) {
+            return entryHTML("notes", n, n.title || "Untitled note", [], n.body);
+          }).join("");
+        }
+
+        /* ---------- Alerts ---------- */
+        function renderAlerts() {
+          var box = $("alerts-list");
+          var due = [];
+          state.meds.forEach(function (m) {
+            var st = medStatus(m);
+            if (st.status === "overdue" || st.status === "today") due.push({ med: m, st: st });
+          });
+          due.sort(function (a, b) { return a.st.daysUntil - b.st.daysUntil; });
+          if (!due.length) {
+            box.innerHTML = '<div class="all-clear">' + HEART_OUTLINE +
+              "<span>All caught up — nothing is due right now. When a medication or shot comes due, its heart alert will appear here.</span></div>";
+            return;
+          }
+          box.innerHTML = due.map(function (d) {
+            var sub = d.st.status === "overdue"
+              ? "Was due " + fmtDate(d.st.due) + " — overdue"
+              : "Due today";
+            var detail = [d.med.type, d.med.dose, d.med.time].filter(Boolean).join(" · ");
+            return '<div class="alert-card">' +
+              '<span class="big-heart">' + HEART + "</span>" +
+              '<div><div class="a-title">' + esc(d.med.name) + '</div>' +
+              '<div class="a-sub">' + esc(sub) + (detail ? " · " + esc(detail) : "") + "</div></div>" +
+              '<button class="btn small" type="button" data-taken="' + d.med.id + '">Mark as taken</button>' +
+              "</div>";
+          }).join("");
+        }
+
+        /* ---------- Summary ---------- */
+        function profile() {
+          return {
+            name: val("p-name"), dob: val("p-dob"), blood: val("p-blood"),
+            pharmacy: val("p-pharmacy"), ecName: val("p-ec-name"), ecPhone: val("p-ec-phone")
+          };
+        }
+        function listOrNone(items, fn) {
+          if (!items.length) return '<p class="none">None recorded.</p>';
+          return "<ul>" + items.map(function (i) { return "<li>" + fn(i) + "</li>"; }).join("") + "</ul>";
+        }
+        function joinParts(parts) { return parts.filter(Boolean).map(esc).join(" — "); }
+        function buildSummaryHTML() {
+          var p = profile();
+          var h = "";
+          h += '<div class="emergency-strip"><h3>' + HEART + " In an emergency</h3>";
+          var em = [];
+          if (p.blood) em.push("Blood type: " + esc(p.blood));
+          if (p.ecName || p.ecPhone) em.push("Emergency contact: " + esc([p.ecName, p.ecPhone].filter(Boolean).join(" · ")));
+          if (state.allergies.length) em.push("Allergies: " + esc(state.allergies.map(function (a) { return a.name + (a.severity ? " (" + a.severity + ")" : ""); }).join(", ")));
+          if (state.conditions.length) em.push("Conditions: " + esc(state.conditions.map(function (c) { return c.name; }).join(", ")));
+          h += em.length ? "<p>" + em.join("<br>") + "</p>" : '<p class="none" style="color:#ffe9ec">Add your blood type, emergency contact, allergies and conditions and they will appear here.</p>';
+          h += "</div>";
+
+          h += "<h3>" + HEART + " About me</h3>";
+          var about = [];
+          if (p.name) about.push("Name: " + esc(p.name));
+          var dob = parseDate(p.dob);
+          if (dob) about.push("Date of birth: " + esc(fmtDate(dob)));
+          if (p.blood) about.push("Blood type: " + esc(p.blood));
+          if (p.pharmacy) about.push("Primary pharmacy: " + esc(p.pharmacy));
+          if (p.ecName || p.ecPhone) about.push("Emergency contact: " + esc([p.ecName, p.ecPhone].filter(Boolean).join(" · ")));
+          h += about.length ? "<p>" + about.join("<br>") + "</p>" : '<p class="none">Nothing filled in yet.</p>';
+
+          h += "<h3>" + HEART + " Conditions</h3>";
+          h += listOrNone(state.conditions, function (c) {
+            return joinParts([c.name, c.when ? "diagnosed " + c.when : "", c.note]);
+          });
+          h += "<h3>" + HEART + " Surgeries &amp; procedures</h3>";
+          h += listOrNone(state.surgeries, function (s) {
+            var d = parseDate(s.date);
+            return joinParts([s.name, d ? fmtDate(d) : "", s.where, s.doc, s.note]);
+          });
+          h += "<h3>" + HEART + " Family &amp; genetic history</h3>";
+          h += listOrNone(state.family, function (f) {
+            return joinParts([f.relation + ": " + f.condition, f.age ? "diagnosed at " + f.age : "", f.living, f.note]);
+          });
+          h += "<h3>" + HEART + " Allergies</h3>";
+          h += listOrNone(state.allergies, function (a) {
+            return joinParts([a.name, a.reaction ? "reaction: " + a.reaction : "", a.severity, a.note]);
+          });
+          h += "<h3>" + HEART + " Medications &amp; shots</h3>";
+          h += listOrNone(state.meds, function (m) {
+            var last = parseDate(m.last);
+            return joinParts([m.name, m.type, m.dose, freqLabel(parseFloat(m.freq)), m.time,
+              m.doc ? "prescribed by " + m.doc : "", last ? "last taken " + fmtDate(last) : "", m.note]);
+          });
+          h += "<h3>" + HEART + " Care team</h3>";
+          h += listOrNone(state.team, function (t) {
+            return joinParts([t.name, t.role, t.where, t.phone, t.note]);
+          });
+          if (state.notes.length) {
+            h += "<h3>" + HEART + " My notes</h3>";
+            h += state.notes.map(function (n) {
+              return "<p><strong>" + esc(n.title || "Untitled note") + "</strong>" +
+                (n.body ? "<br>" + esc(n.body) : "") + "</p>";
+            }).join("");
+          }
+          h += '<p style="margin-top:20px;font-size:0.85rem;color:var(--muted)">For drug interactions, contact your physician.</p>';
+          return h;
+        }
+        function buildSummaryText() {
+          var tmp = document.createElement("div");
+          tmp.innerHTML = buildSummaryHTML();
+          var lines = [];
+          tmp.querySelectorAll("h3, p, li").forEach(function (el) {
+            var t = el.textContent.trim();
+            if (t) lines.push((el.tagName === "H3" ? "\n" : "") + t);
+          });
+          var p = profile();
+          return "MY HEALTH SUMMARY" + (p.name ? " — " + p.name : "") + "\n" + lines.join("\n");
+        }
+        function renderSummary() { $("summary-doc").innerHTML = buildSummaryHTML(); }
+
+        function renderAll() {
+          renderConditions(); renderSurgeries(); renderFamily(); renderAllergies();
+          renderMeds(); renderTeam(); renderNotes(); renderAlerts(); renderSummary();
+        }
+
+        /* ---------- Add handlers ---------- */
+        var adders = {
+          conditions: function () {
+            var name = val("c-name");
+            if (!name) { toast("Give the condition a name first."); return; }
+            state.conditions.push({ id: uid++, name: name, when: val("c-when"), note: val("c-note") });
+            clearIds(["c-name", "c-when", "c-note"]);
+          },
+          surgeries: function () {
+            var name = val("s-name");
+            if (!name) { toast("Give the surgery or procedure a name first."); return; }
+            state.surgeries.push({ id: uid++, name: name, date: val("s-date"), where: val("s-where"), doc: val("s-doc"), note: val("s-note") });
+            clearIds(["s-name", "s-date", "s-where", "s-doc", "s-note"]);
+          },
+          family: function () {
+            var cond = val("f-condition");
+            if (!cond) { toast("Add the condition first."); return; }
+            state.family.push({ id: uid++, relation: val("f-relation"), condition: cond, age: val("f-age"), living: val("f-living"), note: val("f-note") });
+            clearIds(["f-condition", "f-age", "f-note"]);
+          },
+          allergies: function () {
+            var name = val("a-name");
+            if (!name) { toast("Say what you're allergic to first."); return; }
+            state.allergies.push({ id: uid++, name: name, reaction: val("a-reaction"), severity: val("a-severity"), note: val("a-note") });
+            clearIds(["a-name", "a-reaction", "a-note"]);
+          },
+          meds: function () {
+            var name = val("m-name");
+            if (!name) { toast("Give the medication or shot a name first."); return; }
+            state.meds.push({
+              id: uid++, name: name, type: val("m-type"), dose: val("m-dose"),
+              freq: val("m-freq"), time: val("m-time"), doc: val("m-doc"),
+              last: val("m-last"), start: val("m-start"), note: val("m-note")
+            });
+            clearIds(["m-name", "m-dose", "m-time", "m-doc", "m-last", "m-start", "m-note"]);
+          },
+          team: function () {
+            var name = val("t-name");
+            if (!name) { toast("Add the doctor's or clinic's name first."); return; }
+            state.team.push({ id: uid++, name: name, role: val("t-role"), phone: val("t-phone"), where: val("t-where"), note: val("t-note") });
+            clearIds(["t-name", "t-role", "t-phone", "t-where", "t-note"]);
+          },
+          notes: function () {
+            var title = val("n-title"), body = val("n-body");
+            if (!title && !body) { toast("Write a little something first."); return; }
+            state.notes.push({ id: uid++, title: title, body: body });
+            clearIds(["n-title", "n-body"]);
+          }
+        };
+
+        document.addEventListener("click", function (e) {
+          var addBtn = e.target.closest("[data-add]");
+          if (addBtn) {
+            var key = addBtn.getAttribute("data-add");
+            if (adders[key]) {
+              var countBefore = state[key].length;
+              adders[key]();
+              renderAll();
+              saveRecord();
+              if (state[key].length > countBefore) toast("Saved on this phone — it'll be here when you come back.");
+            }
+            return;
+          }
+          var remBtn = e.target.closest("[data-remove]");
+          if (remBtn) {
+            var list = remBtn.getAttribute("data-remove");
+            var id = Number(remBtn.getAttribute("data-id"));
+            state[list] = state[list].filter(function (i) { return i.id !== id; });
+            renderAll();
+            saveRecord();
+            toast("Removed.");
+            return;
+          }
+          var takenBtn = e.target.closest("[data-taken]");
+          if (takenBtn) {
+            var mid = Number(takenBtn.getAttribute("data-taken"));
+            state.meds.forEach(function (m) { if (m.id === mid) m.last = isoToday(); });
+            renderAll();
+            saveRecord();
+            toast("Marked as taken — nice work.");
+            return;
+          }
+        });
+
+        /* Profile fields refresh the summary as she types */
+        ["p-name", "p-dob", "p-blood", "p-pharmacy", "p-ec-name", "p-ec-phone"].forEach(function (id) {
+          var el = $(id);
+          if (el) {
+            var onProfile = function () { renderSummary(); saveRecord(); };
+            el.addEventListener("input", onProfile);
+            el.addEventListener("change", onProfile);
+          }
+        });
+
+        $("btn-refresh").addEventListener("click", function () { renderSummary(); toast("Summary refreshed."); });
+        $("btn-download").addEventListener("click", function () {
+          var p = profile();
+          var docHtml = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+            "<title>My Health Summary" + (p.name ? " — " + esc(p.name) : "") + "</title>" +
+            "<style>body{font-family:Georgia,serif;color:#42060f;max-width:720px;margin:32px auto;padding:0 20px;line-height:1.55}" +
+            "h1{color:#9c0c24;font-size:1.5rem}h3{color:#9c0c24;margin:20px 0 4px}.emergency-strip{border:2px solid #c8102e;border-radius:10px;padding:12px 16px}" +
+            "ul{margin:4px 0;padding-left:20px}.none{color:#96616c;font-style:italic}svg{width:13px;height:13px;fill:#c8102e;vertical-align:-2px}</style></head><body>" +
+            "<h1>My Health Summary</h1>" + buildSummaryHTML() + "</body></html>";
+          var blob = new Blob([docHtml], { type: "text/html" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "my-health-summary.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          toast("Your summary is downloading.");
+        });
+        $("btn-copy").addEventListener("click", function () {
+          var text = buildSummaryText();
+          function done() { toast("Summary copied — paste it anywhere."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (err) { toast("Copy didn't work here — use Download instead."); }
+            document.body.removeChild(ta);
+          }
+        });
+
+        /* ---------- Backup, restore & erase (files stay on this phone) ---------- */
+        $("btn-backup").addEventListener("click", function () {
+          saveRecord();
+          var data = { v: 1, uid: uid, savedAt: new Date().toISOString(), profile: profile(), lists: state };
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "my-health-record-backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          toast("Backup downloaded — keep it on your phone.");
+        });
+        $("btn-restore").addEventListener("click", function () { $("restore-file").click(); });
+        $("restore-file").addEventListener("change", function () {
+          var file = this.files && this.files[0];
+          this.value = "";
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(String(reader.result));
+              if (!applyData(data)) throw new Error("bad file");
+              saveRecord();
+              renderAll();
+              toast("Backup restored — saved on this phone.");
+            } catch (err) {
+              toast("That file doesn't look like a backup from this app.");
+            }
+          };
+          reader.readAsText(file);
+        });
+        var eraseArmed = false, eraseTimer = null;
+        $("btn-erase").addEventListener("click", function () {
+          var btn = $("btn-erase");
+          if (!eraseArmed) {
+            eraseArmed = true;
+            btn.textContent = "Tap again to erase everything";
+            btn.classList.add("armed");
+            eraseTimer = setTimeout(function () {
+              eraseArmed = false;
+              btn.textContent = "Erase everything on this phone";
+              btn.classList.remove("armed");
+            }, 5000);
+            return;
+          }
+          clearTimeout(eraseTimer);
+          eraseArmed = false;
+          btn.textContent = "Erase everything on this phone";
+          btn.classList.remove("armed");
+          LIST_KEYS.forEach(function (k) { state[k] = []; });
+          Object.keys(PROFILE_IDS).forEach(function (key) {
+            var el = $(PROFILE_IDS[key]);
+            if (el) el.value = "";
+          });
+          uid = 1;
+          try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+          setSavedStatus("Nothing saved right now — add your first entry below.");
+          renderAll();
+          toast("Erased — nothing is saved on this phone now.");
+        });
+
+        var restored = loadRecord();
+        renderAll();
+        if (restored && hasContent()) {
+          setSavedStatus("Your saved record is loaded — everything below was saved on this phone.");
+          toast("Welcome back — your saved record is here.");
+        }
+      })();
+    </script>
+  </body>
+</html>
