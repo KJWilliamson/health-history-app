@@ -343,9 +343,227 @@
         body { background: #fff; }
         section.card { box-shadow: none; break-inside: avoid; }
       }
+    
+      /* legal-safety + accessibility Dec 30, 2026 (source patch, not live until deployed) */
+      .skip-link { position:absolute; left:-9999px; top:0; z-index:100; padding:10px 16px; background:#fff; color:#1a1a2e; font-weight:800; }
+      .skip-link:focus-visible { left:8px; top:8px; outline:3px solid currentColor; outline-offset:2px; }
+      a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline:3px solid #8a5a2b; outline-offset:2px; }
+      .legal-dec30 { max-width:65ch; margin:18px auto 0; text-align:left; font-size:.95rem; line-height:1.55; }
+      .legal-dec30 h2 { font-size:1.05rem; margin:0 0 8px; }
     </style>
-  </head>
+  <!-- a11y-switch-dec30: built-in Accessibility switch (source only, not yet live). Visitor choices only; page colors preserved by default. -->
+<script>/*a11y-switch-dec30 early: apply saved/device choices before paint*/
+(function(){var d=document.documentElement,p={};
+try{p=JSON.parse(localStorage.getItem("kam-a11y-switch-v1")||"{}")||{}}catch(e){p={}}
+function os(q){try{return matchMedia(q).matches}catch(e){return false}}
+d.dataset.a11yText=["large","xl"].indexOf(p.text)>-1?p.text:"normal";
+d.dataset.a11yContrast=p.contrast==="high"||(p.contrast!=="off"&&os("(prefers-contrast: more)"))?"high":"off";
+d.dataset.a11ySpacing=p.spacing==="roomy"?"roomy":"off";
+d.dataset.a11yMotion=p.motion==="reduce"||(p.motion!=="off"&&os("(prefers-reduced-motion: reduce)"))?"reduce":"off";
+d.dataset.a11yLinks=p.links==="underline"?"underline":"off";
+/*fun-starter-dec30 early*/
+d.dataset.funTheme=["midnight-forest","cream-plum","desert-night","ink","midnight-slate"].indexOf(p.theme)>-1?p.theme:"site";
+d.dataset.funReading=p.reading==="on"?"on":"off";
+d.dataset.funCalm=p.calm==="on"?"on":"off";
+d.dataset.funSparkle=p.sparkle==="on"?"on":"off";
+d.dataset.funSound=p.sound==="on"?"on":"off";
+d.dataset.funPlain=p.plain==="on"?"on":"off";
+var md=["full","gentle","instant"].indexOf(p.motionDial)>-1?p.motionDial:(d.dataset.a11yMotion==="reduce"?"instant":"full");
+d.dataset.funMotion=md;
+if(md==="instant")d.dataset.a11yMotion="reduce";
+else if(p.motion!=="reduce"&&!os("(prefers-reduced-motion: reduce)"))d.dataset.a11yMotion="off";})();
+</script>
+<style id="a11y-switch-dec30">
+.a11y-switch{--as-bg:#ffedef;--as-ink:#42060f;--as-acc:#9c0c24;--as-pbg:#ffffff;--as-pink:#42060f;
+ box-sizing:border-box;background:var(--as-bg);color:var(--as-ink);
+ font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+ padding:.45rem .8rem;position:relative;z-index:60}
+.a11y-switch *, .a11y-switch *::before, .a11y-switch *::after{box-sizing:border-box}
+.a11y-switch-row{display:flex;justify-content:flex-end;max-width:72rem;margin:0 auto}
+.a11y-switch button{font:inherit;cursor:pointer;min-height:2.75rem;border-radius:999px;
+ border:2px solid currentColor;background:transparent;color:inherit;
+ padding:.4rem 1rem;font-weight:700}
+.a11y-switch button:hover{text-decoration:underline;text-underline-offset:.18em}
+.a11y-switch button:focus-visible{outline:3px solid var(--as-acc);outline-offset:3px}
+.a11y-switch-panel{max-width:36rem;margin:.6rem 0 .4rem auto;background:var(--as-pbg);
+ color:var(--as-pink);border:2px solid var(--as-acc);border-radius:1.1rem;
+ padding:1rem 1.1rem;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.25)}
+.a11y-switch-panel[hidden]{display:none}
+.a11y-switch-panel h2{font-size:1.05rem;margin:0 0 .7rem;line-height:1.3}
+.a11y-switch-group{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .7rem}
+.a11y-switch-group>span{font-weight:700;margin-right:.2rem}
+.a11y-switch-panel button{border-color:var(--as-pink);color:var(--as-pink)}
+.a11y-switch-panel button:focus-visible{outline-color:var(--as-pink)}
+.a11y-switch-panel button[aria-pressed="true"]{background:var(--as-pink);color:var(--as-pbg)}
+.a11y-switch-panel button[aria-pressed="true"]::before{content:"\2713  "}
+.a11y-switch-note{font-size:.9rem;margin:.2rem 0 0}
+@media (max-width:30rem){.a11y-switch{padding:.4rem .5rem}
+ .a11y-switch-panel{max-width:100%;margin-left:0;padding:.85rem}
+ .a11y-switch button{padding:.4rem .8rem}}
+/* Visitor choices */
+html[data-a11y-text="large"]{font-size:112.5%}
+html[data-a11y-text="xl"]{font-size:125%}
+html[data-a11y-spacing="roomy"] body{line-height:1.9;letter-spacing:.02em;word-spacing:.06em}
+html[data-a11y-spacing="roomy"] p,html[data-a11y-spacing="roomy"] li{margin-bottom:1em}
+html[data-a11y-links="underline"] a{text-decoration:underline !important;text-underline-offset:.16em}
+html[data-a11y-motion="reduce"] *,html[data-a11y-motion="reduce"] *::before,
+html[data-a11y-motion="reduce"] *::after{animation-duration:.01ms !important;
+ animation-iteration-count:1 !important;transition-duration:.01ms !important;
+ scroll-behavior:auto !important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{
+ animation-duration:.01ms !important;animation-iteration-count:1 !important;
+ transition-duration:.01ms !important;scroll-behavior:auto !important}}
+html[data-a11y-contrast="high"],html[data-a11y-contrast="high"] body{background:#fff !important}
+html[data-a11y-contrast="high"] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *){
+ background-color:#fff !important;color:#000 !important;border-color:#000 !important;
+ text-shadow:none !important;box-shadow:none !important}
+html[data-a11y-contrast="high"] body a{color:#0000b8 !important}
+html[data-a11y-contrast="high"] .a11y-switch-panel button[aria-pressed="true"]{
+ background:#000 !important;color:#fff !important}
+@media (prefers-contrast:more){.a11y-switch button{border-width:3px}}
+@media (forced-colors:active){.a11y-switch,.a11y-switch-panel{
+ background:Canvas;color:CanvasText;border-color:CanvasText}
+ .a11y-switch button{border-color:ButtonText}
+ .a11y-switch-panel button[aria-pressed="true"]{background:Highlight;color:HighlightText}}
+</style>
+<style id="fun-starter-dec30">
+/* fun-starter-dec30: cute themes, reading, calm, sparkle, motion, sounds.
+   Visitor choices only; site colors preserved by default. Source only. */
+:root{--fun-sparkle:#b03060}
+.a11y-switch-panel{max-height:85vh;overflow:auto}
+.a11y-switch-panel button{min-height:2.75rem;min-width:2.75rem}
+.fun-a11y-status{font-size:.92rem;font-weight:700;margin:.2rem 0 .6rem;min-height:1.35em}
+html[data-fun-theme="midnight-forest"],html[data-fun-theme="midnight-forest"] body{background:#0f2419!important;color:#f4f8e9!important}
+html[data-fun-theme="midnight-forest"] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *):not([aria-hidden="true"]):not(.fun-sparkle){background-color:#0f2419!important;background-image:none!important;color:#f4f8e9!important;border-color:#ffd98a!important;text-shadow:none!important;box-shadow:none!important}
+html[data-fun-theme="midnight-forest"] body a{color:#b9e4c5!important;text-decoration:underline;text-underline-offset:.16em}
+html[data-fun-theme="midnight-forest"] body button[aria-pressed="true"]{background:#f4f8e9!important;color:#0f2419!important}
+html[data-fun-theme="midnight-forest"] body :focus-visible{outline:3px solid #ffd98a!important;outline-offset:3px}
+html[data-fun-theme="midnight-forest"] body ::placeholder{color:#f4f8e9!important;opacity:1}
+html[data-fun-theme="midnight-forest"] body ::selection{background:#b9e4c5;color:#0f2419}
+html[data-fun-theme="cream-plum"],html[data-fun-theme="cream-plum"] body{background:#fff7ea!important;color:#38143d!important}
+html[data-fun-theme="cream-plum"] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *):not([aria-hidden="true"]):not(.fun-sparkle){background-color:#fff7ea!important;background-image:none!important;color:#38143d!important;border-color:#8a3b12!important;text-shadow:none!important;box-shadow:none!important}
+html[data-fun-theme="cream-plum"] body a{color:#711f63!important;text-decoration:underline;text-underline-offset:.16em}
+html[data-fun-theme="cream-plum"] body button[aria-pressed="true"]{background:#38143d!important;color:#fff7ea!important}
+html[data-fun-theme="cream-plum"] body :focus-visible{outline:3px solid #8a3b12!important;outline-offset:3px}
+html[data-fun-theme="cream-plum"] body ::placeholder{color:#38143d!important;opacity:1}
+html[data-fun-theme="cream-plum"] body ::selection{background:#711f63;color:#fff7ea}
+html[data-fun-theme="desert-night"],html[data-fun-theme="desert-night"] body{background:#211a3d!important;color:#fff2d9!important}
+html[data-fun-theme="desert-night"] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *):not([aria-hidden="true"]):not(.fun-sparkle){background-color:#211a3d!important;background-image:none!important;color:#fff2d9!important;border-color:#ffb4a2!important;text-shadow:none!important;box-shadow:none!important}
+html[data-fun-theme="desert-night"] body a{color:#ffd38f!important;text-decoration:underline;text-underline-offset:.16em}
+html[data-fun-theme="desert-night"] body button[aria-pressed="true"]{background:#fff2d9!important;color:#211a3d!important}
+html[data-fun-theme="desert-night"] body :focus-visible{outline:3px solid #ffb4a2!important;outline-offset:3px}
+html[data-fun-theme="desert-night"] body ::placeholder{color:#fff2d9!important;opacity:1}
+html[data-fun-theme="desert-night"] body ::selection{background:#ffd38f;color:#211a3d}
+html[data-fun-theme="ink"],html[data-fun-theme="ink"] body{background:#fdfdf8!important;color:#0a0a0a!important}
+html[data-fun-theme="ink"] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *):not([aria-hidden="true"]):not(.fun-sparkle){background-color:#fdfdf8!important;background-image:none!important;color:#0a0a0a!important;border-color:#7a1f3d!important;text-shadow:none!important;box-shadow:none!important}
+html[data-fun-theme="ink"] body a{color:#002fa7!important;text-decoration:underline;text-underline-offset:.16em}
+html[data-fun-theme="ink"] body button[aria-pressed="true"]{background:#0a0a0a!important;color:#fdfdf8!important}
+html[data-fun-theme="ink"] body :focus-visible{outline:3px solid #7a1f3d!important;outline-offset:3px}
+html[data-fun-theme="ink"] body ::placeholder{color:#0a0a0a!important;opacity:1}
+html[data-fun-theme="ink"] body ::selection{background:#002fa7;color:#fdfdf8}
+html[data-fun-theme="midnight-slate"],html[data-fun-theme="midnight-slate"] body{background:#17202b!important;color:#f2f6fa!important}
+html[data-fun-theme="midnight-slate"] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *):not([aria-hidden="true"]):not(.fun-sparkle){background-color:#17202b!important;background-image:none!important;color:#f2f6fa!important;border-color:#ffd98a!important;text-shadow:none!important;box-shadow:none!important}
+html[data-fun-theme="midnight-slate"] body a{color:#a8d8ff!important;text-decoration:underline;text-underline-offset:.16em}
+html[data-fun-theme="midnight-slate"] body button[aria-pressed="true"]{background:#f2f6fa!important;color:#17202b!important}
+html[data-fun-theme="midnight-slate"] body :focus-visible{outline:3px solid #ffd98a!important;outline-offset:3px}
+html[data-fun-theme="midnight-slate"] body ::placeholder{color:#f2f6fa!important;opacity:1}
+html[data-fun-theme="midnight-slate"] body ::selection{background:#a8d8ff;color:#17202b}
+html[data-a11y-contrast="high"][data-fun-theme] body *:not(img):not(video):not(iframe):not(canvas):not(svg):not(svg *):not([aria-hidden="true"]){background-color:#fff!important;color:#000!important;border-color:#000!important}
+html[data-a11y-contrast="high"][data-fun-theme] body a{color:#0000b8!important}
+html[data-a11y-contrast="high"][data-fun-theme] body button[aria-pressed="true"]{background:#000!important;color:#fff!important}
+html[data-fun-reading="on"] body,html[data-fun-reading="on"] p,html[data-fun-reading="on"] li,html[data-fun-reading="on"] td,html[data-fun-reading="on"] th,html[data-fun-reading="on"] label,html[data-fun-reading="on"] input,html[data-fun-reading="on"] textarea,html[data-fun-reading="on"] select,html[data-fun-reading="on"] button{font-family:Verdana,Geneva,system-ui,sans-serif!important;letter-spacing:.035em;word-spacing:.12em;line-height:1.95}
+html[data-fun-reading="on"] p,html[data-fun-reading="on"] li,html[data-fun-reading="on"] td,html[data-fun-reading="on"] th,html[data-fun-reading="on"] dd,html[data-fun-reading="on"] dt,html[data-fun-reading="on"] blockquote{text-align:left!important;hyphens:none}
+html[data-fun-calm="on"] body{line-height:1.8;background-image:none!important}
+html[data-fun-calm="on"] p,html[data-fun-calm="on"] li{line-height:1.85}
+html[data-fun-calm="on"] [aria-hidden="true"]:not(svg):not(input):not(.visually-hidden-file):not(.hero-shade):not(.closing-shade):not(.hero__photo),html[data-fun-calm="on"] .hearts-bg{opacity:.08!important;animation:none!important;transition:none!important}
+html[data-fun-calm="on"] body *:not(:focus-visible){text-shadow:none!important}
+html[data-fun-sparkle="on"] :focus-visible{outline:3px solid currentColor;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,217,138,.5),0 0 18px rgba(255,217,138,.75)!important}
+.fun-sparkle{position:fixed;z-index:1000;pointer-events:none;font-size:1rem;line-height:1;color:var(--fun-sparkle);text-shadow:0 0 8px rgba(255,217,138,.95);animation:fun-sparkle-settle .7s ease-out forwards}
+@keyframes fun-sparkle-settle{0%{transform:translateY(6px) scale(.7);opacity:0}30%{opacity:1}100%{transform:translateY(-4px) scale(1.15);opacity:0}}
+html[data-fun-motion="gentle"] *,html[data-fun-motion="gentle"] *::before,html[data-fun-motion="gentle"] *::after{transition-duration:.18s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+html[data-fun-motion="instant"] *,html[data-fun-motion="instant"] *::before,html[data-fun-motion="instant"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){.fun-sparkle{display:none!important}html[data-fun-sparkle="on"] :focus-visible{box-shadow:0 0 0 4px rgba(255,217,138,.55)!important}}
+.fun-plain{margin:1rem 0}
+.fun-plain-btn,.fun-shortcuts button{font:inherit;font-weight:700;cursor:pointer;min-height:2.75rem;min-width:2.75rem;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;padding:.45rem 1rem}
+.fun-plain-btn:hover,.fun-shortcuts button:hover{text-decoration:underline;text-underline-offset:.18em}
+.fun-plain-btn:focus-visible,.fun-shortcuts button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.fun-plain-panel{border:2px solid currentColor;border-radius:1rem;padding:.9rem 1.1rem;margin-top:.6rem}
+.fun-plain-panel[hidden],.fun-shortcuts[hidden]{display:none!important}
+.fun-shortcuts{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:1rem;box-sizing:border-box}
+.fun-shortcuts-card{background:#fffaf0;color:#241a2e;max-width:min(34rem,94vw);max-height:90vh;overflow:auto;border-radius:1.2rem;padding:1.2rem 1.3rem;box-shadow:0 .6rem 2rem rgba(0,0,0,.35);font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box}
+.fun-shortcuts-card h2{margin:0 0 .6rem;font-size:1.25rem}
+.fun-shortcuts-card kbd{border:1.5px solid currentColor;border-bottom-width:3px;border-radius:.35rem;padding:.05rem .4rem;font:inherit;font-weight:700}
+.fun-shortcuts-jumps{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+@media (forced-colors:active){.fun-shortcuts-card,.fun-plain-panel{background:Canvas;color:CanvasText;border-color:CanvasText}.fun-sparkle{display:none!important}}
+</style>
+</head>
   <body>
+    <a class="skip-link" href="#saved">Skip to main content</a>
+<div class="a11y-switch" id="a11y-switch">
+  <div class="a11y-switch-row">
+    <button type="button" id="a11y-switch-btn" aria-expanded="false" aria-controls="a11y-switch-panel"><span aria-hidden="true">&#10022;</span> Accessibility</button>
+  </div>
+  <div class="a11y-switch-panel" id="a11y-switch-panel" role="region" aria-label="Accessibility choices" hidden>
+    <h2>Make this page yours</h2>
+    <div class="a11y-switch-group" role="group" aria-label="Text size">
+      <span aria-hidden="true">Text size</span>
+      <button type="button" data-a11y-text-btn="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-a11y-text-btn="large" aria-pressed="false">Large</button>
+      <button type="button" data-a11y-text-btn="xl" aria-pressed="false">Extra large</button>
+    </div>
+    <div class="a11y-switch-group" role="group" aria-label="Display choices">
+      <button type="button" data-a11y-toggle="contrast" aria-pressed="false">High contrast</button>
+      <button type="button" data-a11y-toggle="spacing" aria-pressed="false">Roomier spacing</button>
+      <button type="button" data-a11y-toggle="motion" aria-pressed="false">Reduce motion</button>
+      <button type="button" data-a11y-toggle="links" aria-pressed="false">Underline links</button>
+      <button type="button" id="a11y-switch-reset">Reset</button>
+    </div>
+        <div class="a11y-switch-group" role="group" aria-label="Color theme">
+      <span aria-hidden="true">Theme</span>
+      <button type="button" data-fun-theme-btn="site" aria-pressed="true">Site colors</button>
+      <button type="button" data-fun-theme-btn="midnight-forest" aria-pressed="false">Midnight Forest</button>
+      <button type="button" data-fun-theme-btn="cream-plum" aria-pressed="false">Cream &amp; Plum</button>
+      <button type="button" data-fun-theme-btn="desert-night" aria-pressed="false">Desert Night</button>
+      <button type="button" data-fun-theme-btn="ink" aria-pressed="false">High-Contrast Ink</button>
+      <button type="button" data-fun-theme-btn="midnight-slate" aria-pressed="false">Midnight Slate</button>
+    </div>
+    <div class="a11y-switch-group" role="group" aria-label="Reading and focus">
+      <button type="button" data-fun-toggle="reading" aria-pressed="false">Easier reading spacing</button>
+      <button type="button" data-fun-toggle="calm" aria-pressed="false">Calm page</button>
+      <button type="button" data-fun-toggle="sparkle" aria-pressed="false">Sparkle focus glow</button>
+    </div>
+    <div class="a11y-switch-group" role="group" aria-label="Motion">
+      <span aria-hidden="true">Motion</span>
+      <button type="button" data-fun-motion-btn="full" aria-pressed="true">Full</button>
+      <button type="button" data-fun-motion-btn="gentle" aria-pressed="false">Gentle</button>
+      <button type="button" data-fun-motion-btn="instant" aria-pressed="false">Instant</button>
+    </div>
+    <div class="a11y-switch-group" role="group" aria-label="Sounds and shortcuts">
+      <button type="button" data-fun-toggle="sound" aria-pressed="false">Gentle sounds</button>
+      <button type="button" id="fun-mute-all" aria-pressed="true">Mute all sounds</button>
+      <button type="button" id="fun-shortcuts-open">Keyboard shortcuts (?)</button>
+    </div>
+    <p class="fun-a11y-status" id="fun-a11y-status" role="status" aria-live="polite"></p>
+    <p class="a11y-switch-note">Built into this page &mdash; no overlay. Site colors stay until you choose a theme. Your choices save only in this browser on this device, never sent anywhere. Reset, or clearing this site&rsquo;s data, removes them. Your device&rsquo;s reduced-motion and contrast settings are respected too &mdash; they win over Full motion. Sounds are off unless you turn Gentle sounds on; Mute all sounds turns them off again, and nothing plays sound on its own. Press ? or Cmd+K for keyboard shortcuts.</p>
+  </div>
+</div>
+<div class="fun-shortcuts" id="fun-shortcuts" hidden>
+  <div class="fun-shortcuts-card" role="dialog" aria-modal="true" aria-labelledby="fun-shortcuts-title">
+    <h2 id="fun-shortcuts-title">Keyboard shortcuts</h2>
+    <p>Press <kbd>?</kbd> or <kbd>Cmd</kbd>+<kbd>K</kbd> (or <kbd>Ctrl</kbd>+<kbd>K</kbd>) anywhere on the page &mdash; not while typing in a field &mdash; to open this helper. <kbd>Esc</kbd> closes it and returns you to where you were. <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move through these choices.</p>
+    <p><strong>Jump to:</strong></p>
+    <div class="fun-shortcuts-jumps">
+      <button type="button" data-fun-jump="#saved">Saved record</button>
+      <button type="button" data-fun-jump="#conditions">Conditions</button>
+      <button type="button" data-fun-jump="#meds">Medications</button>
+      <button type="button" data-fun-jump="#summary">Summary</button>
+      <button type="button" data-fun-jump="#fun-plain-health">Privacy &amp; plain basics</button>
+      <button type="button" id="fun-shortcuts-switch">Accessibility choices</button>
+    </div>
+    <button type="button" id="fun-shortcuts-close">Close shortcuts</button>
+  </div>
+</div>
+
     <div class="wrap">
 
       <header class="hero">
@@ -383,14 +601,15 @@
         <a href="#notes">My notes</a>
         <a href="#summary">Visit summary</a>
       </nav>
+<main id="main-landmark-dec30"><!-- required-a11y-dec30 landmark -->
 
       <!-- SAVED ON THIS PHONE -->
-      <section class="card" id="saved">
+      <section class="card" id="saved" tabindex="-1">
         <div class="sec-head">
           <span class="heart-ic"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
           <h2>Saved on this phone</h2>
         </div>
-        <p class="sec-sub">Everything you add — conditions, surgeries, family history, allergies, medications and shots, care team, and notes — is saved right here on this phone. No account, no sign-in, no cloud: nothing is stored anywhere else, and nobody else can see it. It will all still be here when you come back.</p>
+        <p class="sec-sub">Everything you add — conditions, surgeries, family history, allergies, medications and shots, care team, and notes — is saved right here on this phone. No account, no sign-in, no cloud: nothing is stored anywhere else by this page. Anyone who can open this browser on this device can see it, so keep the device locked. It will all still be here when you come back.</p>
         <p class="saved-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span id="saved-status-text">Nothing saved yet — add your first entry below and it will be saved here.</span></p>
         <p class="saved-note">One heads-up: clearing this browser's saved data or deleting the app removes the saved copy too — so download a backup now and then, and keep that file on your phone as an extra copy.</p>
         <div class="btn-row">
@@ -634,10 +853,31 @@
         </div>
       </section>
 
-      <footer>
+      </main><!-- /required-a11y-dec30 landmark -->
+<footer>
         <p>Made with <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for keeping your story straight.</p>
         <p class="foot-disclaimer">This page is a personal record keeper, not a medical device and not medical advice. For drug interactions, contact your physician. In an emergency, call your local emergency number.</p>
-      </footer>
+      <div class="legal-dec30"><h2>Privacy &amp; plain basics</h2>
+      <div class="fun-plain" id="fun-plain-health">
+        <button type="button" class="fun-plain-btn" id="fun-plain-btn" aria-expanded="false" aria-controls="fun-plain-panel">In plain English (TL;DR)</button>
+        <div class="fun-plain-panel" id="fun-plain-panel" role="region" aria-label="Plain English summary" hidden>
+          <p><strong>Short version &mdash; same facts, nothing softened.</strong> The full wording below stays exactly as written and controls if the two ever differ.</p>
+          <ul>
+<li>What you type here, including sensitive health details, is saved only in this browser&rsquo;s local storage on this device. There is no account, no sign-in, and no server of ours receiving your entries; they are not sent anywhere, and there are no analytics or ad trackers in the page.</li>
+<li>Anyone who can open this browser on this device can open this page and see the record. Downloaded summaries and backups are plain, unencrypted files &mdash; whoever has the file can read it.</li>
+<li>&ldquo;Erase everything on this phone&rdquo; removes the saved record from this browser; it cannot delete copies you already downloaded.</li>
+<li>Accessibility display choices are separate: saved only in this browser on this device, never sent anywhere, and not part of your health record. Reset in the switch removes them; &ldquo;Erase everything&rdquo; clears the health record, not those display choices.</li>
+<li>The hosting service and Google Fonts receive standard technical information to load the page and its font; they do not receive the entries you type. No public contact email or form is published for this page yet.</li>
+<li>This is a personal record keeper only: not a medical device, not medical advice, and it does not diagnose anything or check medications against each other. Confirm anything that matters with your doctor or pharmacist, and in an emergency call your local emergency number.</li>
+          </ul>
+        </div>
+      </div>
+      
+        <p><strong>Your entries stay in this browser.</strong> What you type here — including sensitive health details — is saved only in this browser's local storage on this device. This page has no account, no sign-in, and no server of ours receiving your entries; it does not send them anywhere, and there are no analytics or ad trackers in the page. Anyone who can open this browser on this device can open this page and see the record, so treat a shared or unlocked device accordingly. Downloaded summaries and backups are plain, unencrypted files — whoever has the file can read it, so keep them somewhere private. &ldquo;Erase everything on this phone&rdquo; removes the saved record from this browser; it cannot delete copies you already downloaded.</p>
+<p><strong>Accessibility choices are separate.</strong> The Accessibility switch at the top saves only your display choices (text size, contrast, color theme, spacing, easier-reading spacing, Calm page, sparkle focus glow, motion, link underlines, gentle-sound choice, and plain-English summary choice) in this browser on this device; they are never sent anywhere, they are not part of your health record, and Reset in the switch removes them. &ldquo;Erase everything&rdquo; clears the health record, not those display choices. The switch also respects your device&rsquo;s reduced-motion and contrast settings. Press ? or Cmd+K for a keyboard-shortcut helper. Sounds are off unless you turn Gentle sounds on in the switch; Mute all sounds turns them off again, and nothing plays sound on its own. An &ldquo;In plain English (TL;DR)&rdquo; summary is at the top of this section; the full wording below remains and controls if the two ever differ.</p>
+        <p>To load the page and its font, the hosting service and Google Fonts receive standard technical information (such as your IP address and browser type) — they do not receive the entries you type. No public contact email or form is published for this page yet.</p>
+        <p>This is a personal record keeper only: not a medical device, not medical advice, and it does not diagnose anything or check medications against each other. Confirm anything that matters with your doctor or pharmacist, and in an emergency call your local emergency number.</p></div>
+        </footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -1188,13 +1428,164 @@
         }
       })();
     </script>
-  <!-- site-basics-dec27 -->
-<style>:focus-visible{outline:3px solid currentColor;outline-offset:2px}</style>
-<footer aria-label="Privacy, terms, contact and disclaimer" style="max-width:1100px;margin:40px auto 0;padding:20px 18px 34px;border-top:1px solid rgba(128,128,128,.45);font-size:.92rem;line-height:1.55">
-<p><strong>Privacy.</strong> Health information you enter is stored in your browser on your own device (local storage) and is not sent from this page — there is no account and no cloud copy here. Anyone with access to your unlocked device or browser may be able to see it, so use your device lock and clear the data if you share the device. The hosting provider may keep standard server logs. This site does not sell personal information.</p>
-<p><strong>Terms.</strong> This is free general learning material, provided as-is; it may change or contain errors. Use your own judgment, and check third-party sites' own terms and privacy policies when you follow a link.</p>
-<p><strong>Disclaimer.</strong> This is a personal record keeper, not a medical device and not medical advice. It does not check drug interactions. Questions about medications, conditions, or treatment belong with your doctor or pharmacist; in an emergency, call your local emergency number.</p>
-<p><strong>Contact.</strong> No public contact email or contact form for this site is published yet.</p>
-</footer>
+  <script>/*a11y-switch-dec30 controls*/
+(function(){
+var KEY="kam-a11y-switch-v1",d=document.documentElement;
+var btn=document.getElementById("a11y-switch-btn"),
+    panel=document.getElementById("a11y-switch-panel"),
+    wrap=document.getElementById("a11y-switch");
+if(!btn||!panel||!wrap)return;
+var ON={contrast:"high",spacing:"roomy",motion:"reduce",links:"underline"};
+var ATTR={contrast:"a11yContrast",spacing:"a11ySpacing",motion:"a11yMotion",links:"a11yLinks"};
+function current(){return{text:d.dataset.a11yText||"normal",
+ contrast:d.dataset.a11yContrast,spacing:d.dataset.a11ySpacing,
+ motion:d.dataset.a11yMotion,links:d.dataset.a11yLinks,
+ theme:d.dataset.funTheme||"site",reading:d.dataset.funReading||"off",
+ calm:d.dataset.funCalm||"off",sparkle:d.dataset.funSparkle||"off",
+ sound:d.dataset.funSound||"off",plain:d.dataset.funPlain||"off",
+ motionDial:d.dataset.funMotion||"full"};}/*fun-starter-dec30*/
+function save(){try{localStorage.setItem(KEY,JSON.stringify(current()));}catch(e){}}
+function sync(){
+ panel.querySelectorAll("[data-a11y-text-btn]").forEach(function(b){
+  b.setAttribute("aria-pressed",String(b.dataset.a11yTextBtn===(d.dataset.a11yText||"normal")));});
+ panel.querySelectorAll("[data-a11y-toggle]").forEach(function(b){
+  var k=b.dataset.a11yToggle;
+  b.setAttribute("aria-pressed",String(d.dataset[ATTR[k]]===ON[k]));});}
+function setOpen(open){panel.hidden=!open;btn.setAttribute("aria-expanded",String(open));}
+btn.addEventListener("click",function(){setOpen(panel.hidden);});
+wrap.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&!panel.hidden){setOpen(false);btn.focus();}});
+document.addEventListener("click",function(e){
+ if(!panel.hidden&&!wrap.contains(e.target))setOpen(false);});
+panel.querySelectorAll("[data-a11y-text-btn]").forEach(function(b){
+ b.addEventListener("click",function(){d.dataset.a11yText=b.dataset.a11yTextBtn;sync();save();});});
+panel.querySelectorAll("[data-a11y-toggle]").forEach(function(b){
+ b.addEventListener("click",function(){var k=b.dataset.a11yToggle;
+  d.dataset[ATTR[k]]=d.dataset[ATTR[k]]===ON[k]?"off":ON[k];sync();save();});});
+document.getElementById("a11y-switch-reset").addEventListener("click",function(){
+ try{localStorage.removeItem(KEY);}catch(e){}
+ d.dataset.a11yText="normal";d.dataset.a11ySpacing="off";d.dataset.a11yLinks="off";
+ function os(q){try{return matchMedia(q).matches}catch(e){return false}}
+ d.dataset.a11yContrast=os("(prefers-contrast: more)")?"high":"off";
+ d.dataset.a11yMotion=os("(prefers-reduced-motion: reduce)")?"reduce":"off";
+ sync();});
+sync();
+})();
+</script>
+<script>/*fun-starter-dec30 controls*/
+(function(){
+var KEY="kam-a11y-switch-v1",d=document.documentElement;
+var panel=document.getElementById("a11y-switch-panel"),btn=document.getElementById("a11y-switch-btn");
+var status=document.getElementById("fun-a11y-status");
+if(!panel||!btn)return;
+function os(q){try{return matchMedia(q).matches}catch(e){return false}}
+function reduced(){return os("(prefers-reduced-motion: reduce)")||d.dataset.funMotion==="instant"||d.dataset.a11yMotion==="reduce"}
+function announce(msg){if(status)status.textContent=msg}
+var actx=null;
+function chime(){if(d.dataset.funSound!=="on")return;
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  actx=actx||new AC();if(actx.state==="suspended")actx.resume();
+  var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+  o.type="sine";o.frequency.setValueAtTime(740,t);o.frequency.exponentialRampToValueAtTime(990,t+.18);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.03);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.38);
+  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.42);}catch(e){}}
+function save(){try{var p={};try{p=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){p={}}
+ p.text=d.dataset.a11yText||"normal";p.contrast=d.dataset.a11yContrast;p.spacing=d.dataset.a11ySpacing;
+ p.motion=d.dataset.a11yMotion;p.links=d.dataset.a11yLinks;
+ p.theme=d.dataset.funTheme||"site";p.reading=d.dataset.funReading||"off";p.calm=d.dataset.funCalm||"off";
+ p.sparkle=d.dataset.funSparkle||"off";p.sound=d.dataset.funSound||"off";p.plain=d.dataset.funPlain||"off";
+ p.motionDial=d.dataset.funMotion||"full";
+ localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}}
+var TOGGLE_ATTR={reading:"funReading",calm:"funCalm",sparkle:"funSparkle",sound:"funSound"};
+var TOGGLE_LABEL={reading:"Easier reading spacing",calm:"Calm page",sparkle:"Sparkle focus glow",sound:"Gentle sounds"};
+function sync(){
+ panel.querySelectorAll("[data-fun-theme-btn]").forEach(function(b){
+  b.setAttribute("aria-pressed",String(b.dataset.funThemeBtn===(d.dataset.funTheme||"site")));});
+ panel.querySelectorAll("[data-fun-motion-btn]").forEach(function(b){
+  b.setAttribute("aria-pressed",String(b.dataset.funMotionBtn===(d.dataset.funMotion||"full")));});
+ panel.querySelectorAll("[data-fun-toggle]").forEach(function(b){
+  b.setAttribute("aria-pressed",String(d.dataset[TOGGLE_ATTR[b.dataset.funToggle]]==="on"));});
+ var mute=document.getElementById("fun-mute-all");
+ if(mute)mute.setAttribute("aria-pressed",String(d.dataset.funSound!=="on"));
+ var pb=document.getElementById("fun-plain-btn"),pp=document.getElementById("fun-plain-panel");
+ if(pb&&pp){var open=d.dataset.funPlain==="on";pp.hidden=!open;pb.setAttribute("aria-expanded",String(open));}}
+panel.querySelectorAll("[data-fun-theme-btn]").forEach(function(b){
+ b.addEventListener("click",function(){d.dataset.funTheme=b.dataset.funThemeBtn;sync();save();
+  announce(b.textContent.trim()+" theme on.");chime();});});
+panel.querySelectorAll("[data-fun-motion-btn]").forEach(function(b){
+ b.addEventListener("click",function(){var m=b.dataset.funMotionBtn;d.dataset.funMotion=m;
+  if(m==="instant")d.dataset.a11yMotion="reduce";
+  else if(!os("(prefers-reduced-motion: reduce)"))d.dataset.a11yMotion="off";
+  sync();save();
+  announce("Motion: "+b.textContent.trim()+"."+(os("(prefers-reduced-motion: reduce)")?" Your device reduced-motion setting still wins.":""));
+  chime();
+  var rm=panel.querySelector('[data-a11y-toggle="motion"]');
+  if(rm)rm.setAttribute("aria-pressed",String(d.dataset.a11yMotion==="reduce"));});});
+panel.querySelectorAll("[data-fun-toggle]").forEach(function(b){
+ b.addEventListener("click",function(){var k=b.dataset.funToggle,a=TOGGLE_ATTR[k];
+  d.dataset[a]=d.dataset[a]==="on"?"off":"on";sync();save();
+  announce(TOGGLE_LABEL[k]+(d.dataset[a]==="on"?" on.":" off."));
+  if(k!=="sound"||d.dataset[a]==="on")chime();});});
+var muteBtn=document.getElementById("fun-mute-all");
+if(muteBtn)muteBtn.addEventListener("click",function(){
+ d.dataset.funSound="off";
+ document.querySelectorAll("audio,video").forEach(function(m){try{m.muted=true;m.pause();}catch(e){}});
+ sync();save();announce("All sounds muted. Gentle sounds are off.");});
+var motionToggle=panel.querySelector('[data-a11y-toggle="motion"]');
+if(motionToggle)motionToggle.addEventListener("click",function(){
+ d.dataset.funMotion=d.dataset.a11yMotion==="reduce"?"instant":"full";sync();save();chime();});
+var reset=document.getElementById("a11y-switch-reset");
+if(reset)reset.addEventListener("click",function(){
+ d.dataset.funTheme="site";d.dataset.funReading="off";d.dataset.funCalm="off";
+ d.dataset.funSparkle="off";d.dataset.funSound="off";d.dataset.funPlain="off";
+ d.dataset.funMotion=os("(prefers-reduced-motion: reduce)")?"instant":"full";
+ try{localStorage.removeItem(KEY);}catch(e){}
+ sync();announce("Reset. Site colors restored; sounds off.");});
+var plainBtn=document.getElementById("fun-plain-btn");
+if(plainBtn)plainBtn.addEventListener("click",function(){
+ d.dataset.funPlain=d.dataset.funPlain==="on"?"off":"on";sync();save();chime();});
+/* Sparkle focus trail: decoration only, never under reduced motion. */
+document.addEventListener("focusin",function(e){
+ if(d.dataset.funSparkle!=="on"||reduced())return;
+ var el=e.target;if(!el||el===document.body||!el.getBoundingClientRect)return;
+ var r=el.getBoundingClientRect();if(!r.width&&!r.height)return;
+ var s=document.createElement("span");s.className="fun-sparkle";s.setAttribute("aria-hidden","true");
+ s.textContent="\u2726";s.style.left=Math.min(window.innerWidth-20,r.right-4)+"px";
+ s.style.top=Math.max(0,r.top-6)+"px";document.body.appendChild(s);
+ setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},760);});
+/* ? / Cmd+K shortcut helper dialog */
+var dlg=document.getElementById("fun-shortcuts"),lastFocus=null;
+function openDlg(){if(!dlg||!dlg.hidden)return;lastFocus=document.activeElement;
+ dlg.hidden=false;var c=document.getElementById("fun-shortcuts-close");if(c)c.focus();}
+function closeDlg(){if(!dlg||dlg.hidden)return;dlg.hidden=true;
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+var openBtn=document.getElementById("fun-shortcuts-open");
+if(openBtn)openBtn.addEventListener("click",openDlg);
+var closeBtn=document.getElementById("fun-shortcuts-close");
+if(closeBtn)closeBtn.addEventListener("click",closeDlg);
+if(dlg)dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg();});
+if(dlg)dlg.addEventListener("keydown",function(e){
+ if(e.key==="Escape"){e.preventDefault();closeDlg();return;}
+ if(e.key!=="Tab")return;
+ var f=Array.prototype.slice.call(dlg.querySelectorAll("button,a[href]")).filter(function(x){return !x.disabled&&x.offsetParent!==null});
+ if(!f.length)return;var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+if(dlg)dlg.querySelectorAll("[data-fun-jump]").forEach(function(b){
+ b.addEventListener("click",function(){var t=document.querySelector(b.dataset.funJump);
+  closeDlg();if(!t)return;if(!t.hasAttribute("tabindex"))t.setAttribute("tabindex","-1");
+  t.scrollIntoView();t.focus({preventScroll:true});});});
+var switchJump=document.getElementById("fun-shortcuts-switch");
+if(switchJump)switchJump.addEventListener("click",function(){closeDlg();
+ if(panel.hidden)btn.click();btn.focus();});
+document.addEventListener("keydown",function(e){
+ var t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||""));
+ if(typing)return;
+ if(e.key==="?"||((e.metaKey||e.ctrlKey)&&(e.key||"").toLowerCase()==="k")){
+  e.preventDefault();if(dlg&&dlg.hidden)openDlg();}});
+sync();
+})();
+</script>
 </body>
 </html>
